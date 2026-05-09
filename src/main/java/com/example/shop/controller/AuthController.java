@@ -15,17 +15,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpHeaders;
 
-import com.example.shop.dto.auth.LoginRequest;
+import com.example.shop.dto.LoginRequest;
+import com.example.shop.dto.RegisterRequest;
+import com.example.shop.models.User;
 import com.example.shop.service.JwtService;
+import com.example.shop.service.UserService;
 
 import io.jsonwebtoken.JwtException;
 
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
-    
+
     @Autowired
-    private UserDetailsService userDetailsService;
+    private UserService userService;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -35,7 +38,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public String login(@RequestBody LoginRequest request) {
-        UserDetails user = userDetailsService.loadUserByUsername(request.getUsername());
+        User user = userService.loadUserByUsername(request.getUsername());
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new BadCredentialsException("Authentication fails: incorrect password.");
         }
@@ -44,12 +47,13 @@ public class AuthController {
     }
 
     @PostMapping("path")
-    public String register(@RequestBody String entity) {
-        //TODO: process POST request
-        
-        return entity;
+    public User register(@RequestBody RegisterRequest request) {
+        User user = userService.register(request.getUsername(), request.getPassword());
+
+        return user;
+
     }
-    
+
     @GetMapping("/who-am-i")
     public Map<String, Object> whoAmI(@RequestHeader(HttpHeaders.AUTHORIZATION) String authorization) {
         String jwt = authorization.substring("bearer ".length());
@@ -59,9 +63,4 @@ public class AuthController {
             throw new BadCredentialsException(e.getMessage(), e);
         }
     }
-
-    public logout
-
-    public refresh
-
 }

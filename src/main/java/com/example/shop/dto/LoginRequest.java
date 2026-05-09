@@ -1,4 +1,4 @@
-package com.example.shop.dto.auth;
+package com.example.shop.dto;
 
 import lombok.Data;
 

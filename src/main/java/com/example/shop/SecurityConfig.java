@@ -26,15 +26,15 @@ public class SecurityConfig {
                 .build();
     }
 
-    @Bean
-    public UserDetailsService inMemoryUserDetailsManager() {
-        UserDetails user = User
-                .withUsername("user1")
-                .password("111")
-                .authorities("STUDENT", "ASSISTANT")
-                .build();
-        return new InMemoryUserDetailsManager(List.of(user));
-    }
+    // @Bean
+    // public UserDetailsService inMemoryUserDetailsManager() {
+    // UserDetails user = User
+    // .withUsername("user1")
+    // .password("111")
+    // .authorities("STUDENT", "ASSISTANT")
+    // .build();
+    // return new InMemoryUserDetailsManager(List.of(user));
+    // }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
